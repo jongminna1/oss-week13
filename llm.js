@@ -16,7 +16,7 @@ async function complete(messages, options = {}) {
       Authorization: `Bearer ${process.env.LLM_API_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ model: process.env.LLM_MODEL, messages, ...options }),
+    body: JSON.stringify({ model: process.env.LLM_MODEL, messages,resoning_effort: "low", ...options }),
   });
   if (!response.ok) throw new Error(`LLM: HTTP ${response.status}`);
   const data = await response.json();
